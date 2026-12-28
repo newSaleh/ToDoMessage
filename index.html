@@ -1,341 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Task Update Builder</title>
-<style>
-  :root {
-    --bg: #0f1115;
-    --panel: #1a1d24;
-    --panel-alt: #21252e;
-    --border: #2c313c;
-    --text: #e8e9ec;
-    --muted: #8b93a3;
-    --accent: #4f9dff;
-    --todo: #4f9dff;
-    --doing: #f5a623;
-    --hold: #8b93a3;
-    --danger: #e5534b;
-    --radius: 10px;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f4f5f7;
-      --panel: #ffffff;
-      --panel-alt: #f0f1f4;
-      --border: #dde1e8;
-      --text: #1b1f27;
-      --muted: #647080;
-    }
-  }
-  :root[data-theme="light"] {
-    --bg: #f4f5f7;
-    --panel: #ffffff;
-    --panel-alt: #f0f1f4;
-    --border: #dde1e8;
-    --text: #1b1f27;
-    --muted: #647080;
-  }
-  :root[data-theme="dark"] {
-    --bg: #0f1115;
-    --panel: #1a1d24;
-    --panel-alt: #21252e;
-    --border: #2c313c;
-    --text: #e8e9ec;
-    --muted: #8b93a3;
-  }
-  * { box-sizing: border-box; }
-  input, textarea, button, select {
-    -webkit-appearance: none;
-    appearance: none;
-  }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    padding: 20px;
-  }
-  .wrap { max-width: 1100px; margin: 0 auto; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  .subtitle { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
-  .page-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-  .page-header-text {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-  .theme-toggle-btn {
-    flex-shrink: 0;
-    white-space: nowrap;
-  }
-
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    margin-bottom: 16px;
-  }
-  .card h2 {
-    font-size: 1rem;
-    margin: 0 0 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  /* ---- Paste-to-load ---- */
-  #pasteBox {
-    width: 100%;
-    min-height: 70px;
-    resize: vertical;
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    padding: 10px;
-    font-family: inherit;
-    font-size: 0.9rem;
-  }
-  .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
-
-  button {
-    font-family: inherit;
-    font-size: 0.85rem;
-    border: 1px solid var(--border);
-    background: var(--panel-alt);
-    color: var(--text);
-    padding: 8px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  button:hover { filter: brightness(1.15); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-  button.danger { background: transparent; border-color: transparent; color: var(--danger); padding: 4px 8px; }
-  button.icon { padding: 4px 8px; }
-  button:active { transform: translateY(1px); }
-
-  /* ---- Calendar ---- */
-  .calendar-inner {
-    max-width: 340px;
-    margin: 0 auto;
-  }
-  .cal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-  .cal-header strong { font-size: 0.95rem; }
-  .cal-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-    text-align: center;
-  }
-  .cal-grid .dow { font-size: 0.7rem; color: var(--muted); padding-bottom: 4px; }
-  .cal-day {
-    aspect-ratio: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    border: 1px solid transparent;
-  }
-  .cal-day:hover { background: var(--panel-alt); }
-  .cal-day.muted { color: var(--muted); opacity: 0.4; }
-  .cal-day.today { border-color: var(--accent); }
-  .cal-day.selected { background: var(--accent); color: #fff; font-weight: 600; }
-  .selected-date-label {
-    margin-top: 10px;
-    font-size: 0.85rem;
-    color: var(--muted);
-    text-align: center;
-  }
-
-  /* ---- Sections ---- */
-  .sections {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-  }
-  @media (max-width: 900px) {
-    .sections { grid-template-columns: 1fr; }
-  }
-  .section-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-
-  .section-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-  .section-title-input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 6px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: 600;
-    padding: 4px 6px;
-  }
-  .section-title-input:hover,
-  .section-title-input:focus {
-    background: var(--panel-alt);
-    border-color: var(--border);
-    outline: none;
-  }
-  .section-header button.danger {
-    flex-shrink: 0;
-  }
-
-  .style-selector {
-    display: flex;
-    gap: 4px;
-    margin-bottom: 10px;
-  }
-  .style-selector button {
-    flex: 1;
-    padding: 5px 6px;
-    font-size: 0.75rem;
-  }
-  .style-selector button.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-    font-weight: 600;
-  }
-  .dot-todo { background: var(--todo); }
-  .dot-doing { background: var(--doing); }
-  .dot-hold { background: var(--hold); }
-
-  .task-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-  .task-textarea {
-    flex: 1;
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text);
-    padding: 7px 9px;
-    font-family: inherit;
-    font-size: 0.85rem;
-    line-height: 1.4;
-    resize: none;
-    overflow: hidden;
-    min-height: 34px;
-  }
-  .task-row .order-btns { display: flex; flex-direction: column; }
-  .task-row .order-btns button { padding: 0 5px; font-size: 0.6rem; line-height: 1.4; }
-  .important-toggle {
-    border-radius: 6px;
-    padding: 6px 8px;
-    font-size: 0.8rem;
-  }
-  .important-toggle.active { background: #e5534b; border-color: #e5534b; color: #fff; }
-  .move-select {
-    flex-shrink: 0;
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    color: var(--text);
-    font-family: inherit;
-    font-size: 0.8rem;
-    padding: 6px 4px;
-    max-width: 34px;
-    cursor: pointer;
-  }
-  .add-task-btn { margin-top: 4px; width: 100%; }
-
-  /* ---- Output ---- */
-  #output {
-    width: 100%;
-    min-height: 220px;
-    background: var(--panel-alt);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    padding: 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.85rem;
-    white-space: pre-wrap;
-    resize: vertical;
-  }
-  .copied-msg { color: #3ecf6f; font-size: 0.85rem; margin-left: 8px; }
-  .hint { color: var(--muted); font-size: 0.78rem; margin-top: 6px; }
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهام الفريق</title>
+<meta name="description" content="الصق قائمة المهام من واتساب، عدّلها، وأرسلها للفريق.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d5e2e6">
+<meta name="format-detection" content="telephone=no, date=no, address=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مهام الفريق">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preload" href="fonts/readex-pro-arabic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>
+  // Before first paint, so dark mode does not flash white.
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("taskUpdateBuilder.theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
 </head>
 <body>
-<div class="wrap">
-  <div class="page-header">
-    <div class="page-header-text">
-      <h1>Task Update Builder</h1>
-      <div class="subtitle">Pick a date, manage your sections and tasks, then generate the message to paste back into chat.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-paste" viewBox="0 0 24 24"><path d="M9 4.5H7A2 2 0 0 0 5 6.5v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="3.5" rx="1.2"/><path d="M12 10v6.5m-2.8-2.7L12 16.6l2.8-2.8"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5 4.5 8.5l4 4"/><path d="M4.5 8.5H14a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g></symbol>
+    <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6.5 11 12 5.5l5.5 5.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v13.5M6.5 13l5.5 5.5 5.5-5.5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 5.5v-.2A1.8 1.8 0 0 0 13.7 3.5H6.3a1.8 1.8 0 0 0-1.8 1.8v7.4a1.8 1.8 0 0 0 1.8 1.8h.2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 14.5V3.5M8.5 6.5 12 3.2l3.5 3.3"/><path d="M8 10H7a2 2 0 0 0-2 2v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12a2 2 0 0 0-2-2h-1"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5 10.5 13.5M20.5 3.5 14 20.5l-3.5-7-7-3.5 17-6.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5v-2h5v2M6.5 6.5l.9 12.2a1.8 1.8 0 0 0 1.8 1.8h5.6a1.8 1.8 0 0 0 1.8-1.8l.9-12.2"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4.5h11.5l-2.5 4 2.5 4H6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M12 8v5m-2.5-2.5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4.5 19.5.9-4L16 4.9a1.8 1.8 0 0 1 2.6 0l.5.5a1.8 1.8 0 0 1 0 2.6L8.5 18.6l-4 .9Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="top">
+  <h1 id="appTitle"></h1>
+  <button class="icon-btn" id="undoBtn" type="button"><svg><use href="#i-undo"/></svg></button>
+  <button class="icon-btn" id="menuBtn" type="button"><svg><use href="#i-more"/></svg></button>
+</header>
+
+<main class="layout">
+  <div class="work">
+    <button class="paste" id="pasteBtn" type="button"><svg><use href="#i-paste"/></svg><span></span></button>
+    <div class="receipt" id="receipt"></div>
+    <button class="add-section" id="addSectionBtn" type="button"><svg><use href="#i-plus"/></svg><span></span></button>
+  </div>
+
+  <aside class="side">
+    <div class="chat live" id="live"></div>
+    <div class="bar">
+      <button class="tool" id="previewBtn" type="button"><svg><use href="#i-eye"/></svg><span></span></button>
+      <button class="tool" id="copyBtn" type="button"><svg><use href="#i-copy"/></svg><span></span></button>
+      <button class="tool" id="shareBtn" type="button"><svg><use href="#i-share"/></svg><span></span></button>
+      <a class="send" id="sendBtn" href="https://wa.me/" rel="noopener"><svg><use href="#i-send"/></svg><span></span></a>
     </div>
-    <button id="themeToggleBtn" class="theme-toggle-btn"></button>
-  </div>
+  </aside>
+</main>
 
-  <div class="card">
-    <h2>Load from a pasted message (optional)</h2>
-    <textarea id="pasteBox" placeholder="Paste a previous update here to load it into the lists below..."></textarea>
-    <div class="row">
-      <button id="loadBtn" class="primary">Load into lists</button>
-      <button id="pasteClearBtn">Clear box</button>
-    </div>
-  </div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden><span></span><button type="button"></button></div>
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle"></dialog>
 
-  <div class="card">
-    <h2>Date</h2>
-    <div class="calendar-inner">
-      <div class="cal-header">
-        <button id="prevMonth" class="icon">◀</button>
-        <strong id="calMonthLabel"></strong>
-        <button id="nextMonth" class="icon">▶</button>
-      </div>
-      <div class="cal-grid" id="calGrid"></div>
-      <div class="selected-date-label" id="selectedDateLabel"></div>
-      <div class="row" style="justify-content:center">
-        <button id="todayBtn">Today</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="sections" id="sectionsContainer"></div>
-
-  <div class="row">
-    <button id="addSectionBtn" class="primary">+ Add section</button>
-    <button id="clearAllBtn" class="danger" style="border:1px solid var(--border)">Clear everything</button>
-  </div>
-
-  <div class="card">
-    <h2>Message preview format</h2>
-    <div class="hint">The generator below builds a WhatsApp-style message using the date and the sections above. The first section carries the date; tasks marked <b>!</b> are flagged *VERY IMPORTANT*. The result is editable, so feel free to tweak it before copying.</div>
-    <div class="row">
-      <button id="generateBtn" class="primary">Generate message</button>
-      <button id="copyBtn">Copy to clipboard</button>
-      <span id="copiedMsg" class="copied-msg" style="display:none">Copied!</span>
-    </div>
-    <textarea id="output" placeholder="Your generated message will appear here..."></textarea>
-  </div>
-</div>
-
-<script src="script.js"></script>
+<script src="message.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
