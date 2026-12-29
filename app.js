@@ -19,12 +19,12 @@
     ar: {
       title: "مهام الفريق", undo: "تراجع", menu: "القائمة", close: "إغلاق",
       paste: "الصق من واتساب", pasteNew: "الصق قائمة جديدة",
-      preview: "معاينة", copy: "نسخ", share: "مشاركة", send: "أرسل لواتساب",
+      preview: "معاينة", previewHint: "شاهد الرسالة كما ستصل، أو عدّل نصها", copy: "نسخ", add: "مهمة", share: "مشاركة", send: "أرسل لواتساب",
       addTask: "أضف مهمة", addSection: "أضف قسمًا", newSection: "قسم جديد", taskHint: "اكتب المهمة", sectionHint: "بدون عنوان",
       how: ["في واتساب، اضغط مطولًا على رسالة المهام واختر «نسخ».", "ارجع هنا واضغط «الصق من واتساب».", "عدّل ما تريد، ثم أرسلها للفريق."],
       today: "اليوم", tomorrow: "غدًا", yesterday: "أمس", prevDay: "اليوم السابق", nextDay: "اليوم التالي", pickDate: "اختر التاريخ",
-      done: "أنجزت المهمة", notDone: "إلغاء الإنجاز", taskOptions: "خيارات المهمة، اسحب لإعادة الترتيب", sectionOptions: "خيارات القسم",
-      includeDone: (n) => (n === 1 ? "مهمة منجزة واحدة" : n === 2 ? "مهمتان منجزتان" : n <= 10 ? n + " مهام منجزة" : n + " مهمة منجزة") + "، أظهرها في الرسالة",
+      hint: "لحذف مهمة اضغط رقمها أو اسحبها يسارًا. اسحبها يمينًا لنقلها.",
+      taskOptions: "خيارات المهمة، اسحب لإعادة الترتيب", sectionOptions: "خيارات القسم",
       task: "المهمة", important: "مهم جدًا", importantHint: "تظهر قبلها VERY IMPORTANT", moveTo: "انقل إلى", up: "حرّك لأعلى", down: "حرّك لأسفل", del: "احذف المهمة",
       section: "القسم", numbering: "الترقيم", none: "بدون", delSection: "احذف القسم ومهامه",
       theme: "المظهر", auto: "تلقائي", light: "فاتح", dark: "داكن", lang: "لغة الواجهة",
@@ -34,20 +34,20 @@
       clear: "ابدأ قائمة فارغة",
       editRaw: "عدّل النص يدويًا", saveRaw: "احفظ النص",
       pasteHere: "اضغط مطولًا داخل المربع واختر «لصق».", pasteOdd: "النص المنسوخ لا يشبه قائمة مهام. راجعه، ثم حوّله إلى قائمة إن أردت.", pasteUse: "حوّله إلى قائمة",
-      loaded: (n) => "وُضعت القائمة الجديدة، المهام: " + n, oldDone: (n) => "لم تُضف المهام المنجزة سابقًا، عددها " + n, bringBack: "أضفها",
-      deleted: "حُذفت المهمة", sectionDeleted: "حُذف القسم", cleared: "القائمة فارغة الآن", moved: (s) => "نُقلت إلى " + s, restored: "رجعت الرسالة السابقة",
-      copied: "نُسخت الرسالة", copyFailed: "تعذّر النسخ. افتح المعاينة وانسخ النص منها.", sentCopy: "نُسخت الرسالة أيضًا، إن احتجت للصقها",
-      nothing: "أضف مهمة واحدة على الأقل أولًا", newDay: "صار التاريخ اليوم، وأُزيلت المهام المنجزة المرسلة", newDayDate: "صار تاريخ القائمة اليوم",
+      loaded: (n) => "جاهزة: " + (n === 1 ? "مهمة واحدة" : n === 2 ? "مهمتان" : n >= 3 && n <= 10 ? n + " مهام" : n + " مهمة"), 
+      deleted: (n) => (n === 1 ? "حُذفت المهمة" : n === 2 ? "حُذفت مهمتان" : n <= 10 ? "حُذفت " + n + " مهام" : "حُذفت " + n + " مهمة"), sectionDeleted: "حُذف القسم", cleared: "القائمة فارغة الآن", moved: (s) => "نُقلت إلى " + s, restored: "رجعت الرسالة السابقة",
+      copied: "نُسخت الرسالة", copyFailed: "تعذّر النسخ. افتح المعاينة وانسخ النص منها.",
+      nothing: "أضف مهمة واحدة على الأقل أولًا", newDay: "صار تاريخ القائمة اليوم",
     },
     en: {
       title: "Team tasks", undo: "Undo", menu: "Menu", close: "Close",
       paste: "Paste from WhatsApp", pasteNew: "Paste a new list",
-      preview: "Preview", copy: "Copy", share: "Share", send: "Send to WhatsApp",
+      preview: "Preview", previewHint: "See the message as it will arrive, or edit its text", copy: "Copy", add: "Task", share: "Share", send: "Send to WhatsApp",
       addTask: "Add task", addSection: "Add section", newSection: "New section", taskHint: "Write the task", sectionHint: "No title",
       how: ["In WhatsApp, press and hold the task message and choose Copy.", "Come back here and tap Paste from WhatsApp.", "Make your changes, then send it to the team."],
       today: "Today", tomorrow: "Tomorrow", yesterday: "Yesterday", prevDay: "Previous day", nextDay: "Next day", pickDate: "Choose the date",
-      done: "Mark as done", notDone: "Mark as not done", taskOptions: "Task options, drag to reorder", sectionOptions: "Section options",
-      includeDone: (n) => (n === 1 ? "1 done task" : n + " done tasks") + ", show in the message",
+      hint: "To delete a task, tap its number or swipe left. Swipe right to move it.",
+      taskOptions: "Task options, drag to reorder", sectionOptions: "Section options",
       task: "Task", important: "Very important", importantHint: "Adds VERY IMPORTANT before it", moveTo: "Move to", up: "Move up", down: "Move down", del: "Delete task",
       section: "Section", numbering: "Numbering", none: "None", delSection: "Delete section and its tasks",
       theme: "Appearance", auto: "Auto", light: "Light", dark: "Dark", lang: "Interface language",
@@ -57,10 +57,10 @@
       clear: "Start an empty list",
       editRaw: "Edit the text by hand", saveRaw: "Save text",
       pasteHere: "Press and hold inside the box and choose Paste.", pasteOdd: "The copied text does not look like a task list. Check it, then turn it into a list if you want.", pasteUse: "Turn into a list",
-      loaded: (n) => "New list loaded, tasks: " + n, oldDone: (n) => "Tasks already done were left out: " + n, bringBack: "Add them",
-      deleted: "Task deleted", sectionDeleted: "Section deleted", cleared: "The list is empty now", moved: (s) => "Moved to " + s, restored: "Previous message restored",
-      copied: "Message copied", copyFailed: "Could not copy. Open the preview and copy the text there.", sentCopy: "The message is copied too, in case you need to paste it",
-      nothing: "Add at least one task first", newDay: "Date set to today, and sent done tasks removed", newDayDate: "The list date is now today",
+      loaded: (n) => "Ready: " + n + (n === 1 ? " task" : " tasks"), 
+      deleted: (n) => (n === 1 ? "Task deleted" : n + " tasks deleted"), sectionDeleted: "Section deleted", cleared: "The list is empty now", moved: (s) => "Moved to " + s, restored: "Previous message restored",
+      copied: "Message copied", copyFailed: "Could not copy. Open the preview and copy the text there.",
+      nothing: "Add at least one task first", newDay: "The list date is now today",
     },
   };
   let lang = store.get(LANG_KEY) === "en" ? "en" : "ar";
@@ -99,16 +99,18 @@
 
   // ---------- state ----------
   const newSection = (title, style) => ({ id: uid(), title, style, colon: true, gap: style === "letters", items: [] });
-  const newItem = (text, extra) => ({ id: uid(), text: text || "", important: false, done: false, ...extra });
-  const blank = () => ({ date: today(), dateSetOn: today(), intro: "", includeDone: false, sentOn: null, sections: [newSection("To Do", "numbers"), newSection(HOLD, "stars")] });
+  const newItem = (text, extra) => ({ id: uid(), text: text || "", important: false, ...extra });
+  const blank = () => ({ date: today(), dateSetOn: today(), intro: "", sections: [newSection("To Do", "numbers"), newSection(HOLD, "stars")] });
 
   function normalise(raw) {
-    const s = { ...blank(), ...raw };
+    const s = { ...blank(), date: raw.date, dateSetOn: raw.dateSetOn, intro: String(raw.intro || "") };
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s.date)) s.date = today();
     s.sections = (Array.isArray(raw.sections) ? raw.sections : []).map((sec) => ({
       ...newSection(String(sec.title || ""), sec.style || "numbers"), ...sec,
       id: sec.id || uid(),
-      items: (Array.isArray(sec.items) ? sec.items : []).map((i) => ({ ...newItem(String(i.text || "")), ...i, id: i.id || uid() })),
+      items: (Array.isArray(sec.items) ? sec.items : [])
+        .filter((i) => i.text && !i.done) // "done" was a crossed-out task in an earlier version
+        .map((i) => ({ id: i.id || uid(), text: String(i.text), important: !!i.important })),
     }));
     if (!s.sections.length) s.sections = blank().sections;
     return s;
@@ -125,32 +127,56 @@
 
   let state = load();
   const undoStack = [];
-  const save = () => store.set(KEY, JSON.stringify(state));
-  function remember(snapshot) {
-    const s = snapshot || JSON.stringify(state);
+  let saveTimer = 0;
+  let typing = null; // the field whose typing is already covered by one undo step
+  let burst = null; // tasks deleted one after another are undone together
+
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = 0;
+    store.set(KEY, JSON.stringify(state));
+    $("sendBtn").href = "https://wa.me/?text=" + encodeURIComponent(message());
+  }
+  /** Nothing is written or rebuilt while letters are arriving; it waits for a pause. */
+  function saveSoon() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 400);
+    drawLive();
+  }
+  const saveNow = () => { if (saveTimer) save(); };
+
+  function remember() {
+    const s = JSON.stringify(state);
     if (undoStack[undoStack.length - 1] !== s) undoStack.push(s);
     if (undoStack.length > 60) undoStack.shift();
     $("undoBtn").disabled = false;
   }
-  /** Every structural edit goes through here: undoable, saved, redrawn. */
+  /** Every structural edit goes through here: undoable, drawn, saved. */
   function change(edit, focus) {
+    typing = null;
+    burst = null;
     remember();
     edit();
-    save();
     render(focus);
+    save();
   }
   function undo() {
+    const now = JSON.stringify(state);
+    while (undoStack[undoStack.length - 1] === now) undoStack.pop(); // a step that changed nothing
+    $("undoBtn").disabled = !undoStack.length;
     if (!undoStack.length) return;
+    typing = null;
     state = JSON.parse(undoStack.pop());
     hideToast();
-    save();
     render();
+    save();
   }
 
   const message = () => Message.build(state);
   const allItems = () => state.sections.flatMap((s) => s.items);
   const hasTasks = () => allItems().some((i) => i.text.trim());
-  const canSend = () => allItems().some((i) => i.text.trim() && (!i.done || state.includeDone));
+  const getSection = (id) => state.sections.find((s) => s.id === id);
+  const isHold = (s) => /^((on )?hold|معلقة?|المعلقة?)$/i.test(s.title.trim());
   function locate(id) {
     for (const section of state.sections) {
       const index = section.items.findIndex((i) => i.id === id);
@@ -160,150 +186,197 @@
   }
 
   // ---------- drawing ----------
-  function render(focus) {
-    const active = focus || (document.activeElement && document.activeElement.dataset.item && { id: document.activeElement.dataset.item, at: document.activeElement.selectionStart });
-    const filled = hasTasks();
+  // Sections and tasks keep their elements for life. A redraw touches only what differs,
+  // so the keyboard stays open and the page does not move.
+  const rows = new Map();
+  const blocks = new Map();
+  let ui = {};
+  const sizesItself = CSS.supports("field-sizing", "content");
+  const wide = matchMedia("(min-width: 940px)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-    // The slip follows the direction of the message, not of the interface.
+  function buildPage() {
+    rows.clear();
+    blocks.clear();
+    const introBox = h("textarea", { rows: 1, dir: "auto" });
+    bindText(introBox, "intro", (v) => { state.intro = v; });
+    ui = {
+      date: buildDate(),
+      how: h("ol.how", {}, ...t("how").map((s) => h("li", {}, s))),
+      introBox,
+      intro: h("div.intro", {}, introBox),
+      sections: h("div", {}),
+    };
+    $("receipt").replaceChildren(ui.date.el, ui.how, ui.intro, ui.sections);
+  }
+
+  /** Makes `parent` hold exactly `nodes`, moving as little as possible. */
+  function patch(parent, nodes) {
+    const keep = new Set(nodes);
+    [...parent.children].forEach((n) => { if (!keep.has(n)) n.remove(); });
+    let at = parent.firstElementChild;
+    nodes.forEach((n) => {
+      if (n === at) at = at.nextElementSibling;
+      else parent.insertBefore(n, at);
+    });
+  }
+
+  function render(focus) {
+    const active = document.activeElement;
+    const used = state.sections.some((s) => s.items.length);
     const text = state.sections.map((s) => s.title + s.items.map((i) => i.text).join("")).join("");
     const arabic = (text.match(/[\u0600-\u06FF]/g) || []).length;
     const latin = (text.match(/[A-Za-z]/g) || []).length;
-    const receipt = $("receipt");
-    receipt.dir = filled ? (arabic > latin ? "rtl" : "ltr") : document.documentElement.dir;
+    // The slip follows the direction of the message, not of the interface.
+    $("receipt").dir = hasTasks() ? (arabic > latin ? "rtl" : "ltr") : document.documentElement.dir;
 
-    const parts = [drawDate()];
-    if (!filled) parts.push(h("ol.how", {}, ...t("how").map((s) => h("li", {}, s))));
-    if (state.intro) parts.push(drawIntro());
-    state.sections.forEach((s) => parts.push(drawSection(s)));
-    const done = allItems().filter((i) => i.done).length;
-    if (done) {
-      parts.push(h("label.done-row", { dir: document.documentElement.dir },
-        h("span", {}, t("includeDone", done)),
-        h("input.switch", { type: "checkbox", checked: state.includeDone, onchange: () => change(() => { state.includeDone = !state.includeDone; }) })));
-    }
-    receipt.replaceChildren(...parts);
-    receipt.querySelectorAll("textarea").forEach(grow);
-
-    const paste = $("pasteBtn");
-    paste.classList.toggle("quiet", filled);
-    paste.lastElementChild.textContent = filled ? t("pasteNew") : t("paste");
+    document.body.classList.toggle("filled", used);
+    document.body.classList.toggle("empty", !used);
+    $("pasteBtn").lastElementChild.textContent = used ? t("pasteNew") : t("paste");
     $("undoBtn").disabled = !undoStack.length;
-    refresh();
+    $("hint").hidden = !used;
+    ui.how.hidden = used;
+    ui.intro.hidden = !state.intro;
+    const resize = [];
+    if (ui.introBox.value !== state.intro) { ui.introBox.value = state.intro; resize.push(ui.introBox); }
+    ui.date.paint();
 
-    if (active && active.id) {
-      const box = receipt.querySelector('textarea[data-item="' + active.id + '"]');
-      if (box) {
-        box.focus({ preventScroll: !focus });
-        const at = active.at == null ? box.value.length : active.at;
-        box.setSelectionRange(at, at);
-      }
+    patch(ui.sections, state.sections.map((s) => drawSection(s, resize)));
+    const ids = new Set(allItems().map((i) => i.id));
+    rows.forEach((_, id) => { if (!ids.has(id)) rows.delete(id); });
+    blocks.forEach((_, id) => { if (!getSection(id)) blocks.delete(id); });
+    fit(resize);
+    drawLive();
+
+    if (focus) {
+      const box = rows.get(focus.id).box;
+      box.focus();
+      const at = focus.at == null ? box.value.length : focus.at;
+      box.setSelectionRange(at, at);
+    } else if (active && active !== document.activeElement && active.isConnected && active.matches("#receipt textarea, #receipt input")) {
+      active.focus({ preventScroll: true });
     }
   }
 
-  /** The parts that follow every keystroke. */
-  function refresh() {
-    const text = message();
-    $("live").replaceChildren(bubble(text));
-    $("sendBtn").href = "https://wa.me/?text=" + encodeURIComponent(text);
+  /** Heights for browsers without field-sizing: all writes, then all reads, then all writes. */
+  function fit(boxes) {
+    if (sizesItself || !boxes.length) return;
+    boxes.forEach((b) => { b.style.height = "auto"; });
+    const heights = boxes.map((b) => b.scrollHeight);
+    boxes.forEach((b, i) => { b.style.height = heights[i] + "px"; });
   }
 
-  function drawDate() {
+  let liveFrame = 0;
+  function drawLive() {
+    if (!wide.matches || liveFrame) return;
+    liveFrame = requestAnimationFrame(() => { liveFrame = 0; $("live").replaceChildren(bubble(message())); });
+  }
+
+  function buildDate() {
     const day = h("div.day", {});
     const rel = h("div.rel", { dir: "auto" });
     const paint = () => {
       const gap = Math.round((toDate(state.date) - toDate(today())) / 864e5);
       const near = { "-1": "yesterday", 0: "today", 1: "tomorrow" }[gap];
-      const weekday = toDate(state.date).toLocaleDateString(lang === "ar" ? "ar" : "en", { weekday: "long" });
       day.textContent = Message.formatDate(state.date);
-      rel.textContent = weekday + (near ? (lang === "ar" ? "، " : ", ") + t(near) : "");
+      rel.textContent = near ? t(near) : toDate(state.date).toLocaleDateString(lang === "ar" ? "ar" : "en", { weekday: "long" });
       rel.classList.toggle("off", gap < 0);
+      if (input.value !== state.date) input.value = state.date;
     };
-    const step = (days) => change(() => { state.date = shift(state.date, days); state.dateSetOn = today(); });
-    // iOS reports every change while its picker is open; a redraw here would close it.
-    let before = null;
+    const set = (date) => {
+      if (typing !== "date") { remember(); typing = "date"; }
+      state.date = date;
+      state.dateSetOn = today();
+      paint();
+      saveSoon();
+    };
     const input = h("input", {
-      type: "date", value: state.date, "aria-label": t("pickDate"),
-      onfocus: () => { before = JSON.stringify(state); },
-      onchange: () => {
-        if (!input.value || input.value === state.date) return;
-        if (before) { remember(before); before = null; }
-        state.date = input.value;
-        state.dateSetOn = today();
-        save();
-        paint();
-        refresh();
-      },
+      type: "date", "aria-label": t("pickDate"),
+      onchange: () => { if (input.value && input.value !== state.date) set(input.value); },
       onclick: () => { try { input.showPicker(); } catch (err) { /* opens by itself */ } },
     });
-    paint();
-    return h("div.date", {},
-      h("button.step", { "aria-label": t("prevDay"), onclick: () => step(-1) }, icon("left")),
-      h("div.pick", {}, day, rel, input),
-      h("button.step", { "aria-label": t("nextDay"), onclick: () => step(1) }, icon("right")));
+    return {
+      paint,
+      el: h("div.date", {},
+        h("button.step", { "aria-label": t("prevDay"), onclick: () => set(shift(state.date, -1)) }, icon("left")),
+        h("div.pick", {}, day, rel, input),
+        h("button.step", { "aria-label": t("nextDay"), onclick: () => set(shift(state.date, 1)) }, icon("right"))),
+    };
   }
 
-  function grow(box) {
-    box.style.height = "0";
-    box.style.height = box.scrollHeight + "px";
-  }
-  /** Typing in one field is one undo step. */
-  function bindText(box, apply) {
-    let before = null;
-    box.addEventListener("focus", () => { before = JSON.stringify(state); });
+  /** The typing path. Keep it to an assignment: every letter passes through here. */
+  function bindText(box, key, apply) {
+    let length = 0;
+    box.addEventListener("focus", () => { typing = null; length = box.value.length; });
     box.addEventListener("input", () => {
-      if (before) { remember(before); before = null; }
+      if (typing !== key) { remember(); typing = key; }
       apply(box.value);
-      save();
-      refresh();
+      if (!sizesItself && box.tagName === "TEXTAREA") {
+        if (box.value.length < length) fit([box]);
+        else if (box.scrollHeight > box.clientHeight) box.style.height = box.scrollHeight + "px";
+      }
+      length = box.value.length;
+      saveSoon();
     });
   }
 
-  function drawIntro() {
-    const box = h("textarea", { rows: 1, value: state.intro, dir: "auto" });
-    bindText(box, (v) => { state.intro = v; grow(box); });
-    return h("div.intro", {}, box);
+  function drawSection(section, resize) {
+    let block = blocks.get(section.id);
+    if (!block) blocks.set(section.id, block = buildSection(section.id));
+    if (block.title.value !== section.title) block.title.value = section.title;
+    block.count.textContent = section.items.length > 1 ? section.items.length : "";
+    patch(block.list, section.items.map((item, i) => drawTask(section, item, i, resize)));
+    return block.el;
   }
-
-  function drawSection(section) {
-    const title = h("input", { type: "text", value: section.title, placeholder: t("sectionHint"), dir: "auto", "aria-label": t("section"), enterKeyHint: "done", autocomplete: "off" });
-    title.dataset.section = section.id;
+  function buildSection(id) {
+    const title = h("input", { type: "text", placeholder: t("sectionHint"), dir: "auto", "aria-label": t("section"), enterKeyHint: "done", autocomplete: "off" });
     title.onkeydown = (e) => { if (e.key === "Enter") title.blur(); };
-    bindText(title, (v) => { section.title = v; });
-
-    let n = 0;
-    const list = h("ul.list", {}, ...section.items.map((item) => drawTask(section, item, item.done ? 0 : n++)));
-    list.dataset.list = section.id;
-    const count = section.items.filter((i) => !i.done && i.text.trim()).length;
-
-    return h("section.section", {},
-      h("div.section-head", {}, title,
-        count > 1 && h("span.count", {}, String(count)),
-        h("button.icon-btn", { "aria-label": t("sectionOptions") + ": " + section.title, onclick: () => sectionSheet(section.id) }, icon("more"))),
+    bindText(title, id, (v) => { getSection(id).title = v; });
+    const count = h("span.count", {});
+    const list = h("ul.list", {});
+    list.dataset.list = id;
+    const el = h("section.section", {},
+      h("div.section-head", {}, title, count,
+        h("button.icon-btn", { "aria-label": t("sectionOptions"), onclick: () => sectionSheet(id) }, icon("more"))),
       list,
-      h("button.add-task", { onclick: () => addTask(section.id) }, icon("plus"), h("span", {}, t("addTask"))));
+      h("button.add-task", { onclick: () => addTask(id) }, icon("plus"), h("span", {}, t("addTask"))));
+    return { el, title, count, list };
   }
 
-  function drawTask(section, item, index) {
+  function drawTask(section, item, index, resize) {
+    let row = rows.get(item.id);
+    if (!row) { rows.set(item.id, row = buildTask(item.id)); resize.push(row.box); }
+    if (row.box.value !== item.text) { row.box.value = item.text; resize.push(row.box); }
+    direct(row.box);
+    row.tag.hidden = !item.important;
     const label = { numbers: String(index + 1), letters: Message.letter(index), stars: "•", none: "" }[section.style];
-    const box = h("textarea", { rows: 1, value: item.text, placeholder: t("taskHint"), "aria-label": t("task"), enterKeyHint: "enter", autocapitalize: "sentences" });
-    if (item.text) box.dir = "auto";
-    box.dataset.item = item.id;
-    bindText(box, (v) => { item.text = v; box.dir = v ? "auto" : ""; grow(box); });
-    box.addEventListener("keydown", (e) => taskKeys(e, section, item, box));
-    box.addEventListener("paste", (e) => pasteIntoTask(e, section, item, box));
-
-    const grip = h("button.grip", { "aria-label": t("taskOptions"), onclick: () => taskSheet(item.id) }, icon("grip"));
-    const row = h("li.task" + (item.done ? ".done" : ""), {},
-      h("button.mark", {
-        "aria-label": item.done ? t("notDone") : t("done"), "aria-pressed": String(item.done),
-        onclick: () => change(() => { item.done = !item.done; item.doneOn = item.done ? today() : null; }),
-      }, h("span", {}, item.done ? icon("check") : label)),
-      h("div.body", { onclick: (e) => { if (e.target !== box) box.focus(); } },
-        item.important && h("span.tag", {}, "VERY IMPORTANT"), box),
+    if (row.label.textContent !== label) row.label.textContent = label;
+    return row.el;
+  }
+  // An empty field takes the direction of the slip; a filled one, of its own text.
+  function direct(box) {
+    const dir = box.value ? "auto" : "";
+    if (box.dir !== dir) box.dir = dir;
+  }
+  function buildTask(id) {
+    const box = h("textarea", { rows: 1, placeholder: t("taskHint"), "aria-label": t("task"), enterKeyHint: "enter", autocapitalize: "sentences" });
+    box.dataset.item = id;
+    bindText(box, id, (v) => { locate(id).item.text = v; direct(box); });
+    box.addEventListener("keydown", (e) => taskKeys(e, id, box));
+    box.addEventListener("paste", (e) => pasteIntoTask(e, id, box));
+    const label = h("span", {});
+    const tag = h("span.tag", {}, "VERY IMPORTANT");
+    const grip = h("button.grip", { "aria-label": t("taskOptions"), onclick: () => taskSheet(id) }, icon("grip"));
+    const face = h("div.face", {},
+      h("button.mark", { "aria-label": t("del"), onclick: () => deleteTask(id) }, label),
+      h("div.body", { onclick: (e) => { if (e.target !== box) box.focus(); } }, tag, box),
       grip);
-    row.dataset.row = item.id;
-    makeDraggable(grip, row);
-    return row;
+    const under = h("div.under", { "aria-hidden": "true" });
+    const el = h("li.task", {}, under, face);
+    el.dataset.row = id;
+    makeDraggable(grip, el);
+    makeSwipeable(el, face, under, box, id);
+    return { el, box, label, tag };
   }
 
   // ---------- bubble ----------
@@ -320,25 +393,63 @@
   }
 
   // ---------- editing ----------
-  const dropEmpty = () => state.sections.forEach((s) => { s.items = s.items.filter((i) => i.text.trim()); });
-
   function addTask(sectionId) {
+    const section = getSection(sectionId);
+    const last = section.items[section.items.length - 1];
+    if (last && !last.text.trim()) { rows.get(last.id).box.focus(); return; }
     const item = newItem();
-    change(() => { dropEmpty(); state.sections.find((s) => s.id === sectionId).items.push(item); }, { id: item.id });
+    change(() => { section.items.push(item); }, { id: item.id });
   }
 
-  function taskKeys(e, section, item, box) {
+  function deleteTask(id) {
+    const { section, index } = locate(id);
+    const el = rows.get(id).el;
+    const height = el.offsetHeight;
+    const below = [];
+    for (let n = el.nextElementSibling; n; n = n.nextElementSibling) below.push(n);
+    for (let n = el.closest(".list").nextElementSibling; n; n = n.nextElementSibling) below.push(n);
+    for (let n = el.closest(".section").nextElementSibling; n; n = n.nextElementSibling) below.push(n);
+
+    const run = burst || { snapshot: JSON.stringify(state), depth: undoStack.length, count: 0 };
+    change(() => { section.items.splice(index, 1); });
+    run.count++;
+    if (!calm.matches) below.forEach((n) => n.animate([{ transform: "translateY(" + height + "px)" }, { transform: "none" }], { duration: 130, easing: "ease-out" }));
+    toast(t("deleted", run.count), t("undo"), () => {
+      state = JSON.parse(run.snapshot);
+      undoStack.length = Math.min(run.depth, undoStack.length);
+      render();
+      save();
+    });
+    burst = run;
+  }
+
+  /** To "On Hold", or back from it to the first list. */
+  function moveTarget(section) {
+    if (isHold(section)) return state.sections.find((s) => !isHold(s)) || null;
+    return state.sections.find(isHold) || newSection(HOLD, "stars");
+  }
+  function moveTask(id, target) {
+    const { section, index, item } = locate(id);
+    change(() => {
+      section.items.splice(index, 1);
+      if (!state.sections.includes(target)) state.sections.push(target);
+      target.items.push(item);
+    });
+    undoToast(t("moved", target.title || t("sectionHint")));
+  }
+
+  function taskKeys(e, id, box) {
     if (e.isComposing) return;
-    const index = section.items.indexOf(item);
+    const { section, index, item } = locate(id);
     if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       if (!box.value.trim()) { box.blur(); return; }
-      const next = newItem(box.value.slice(box.selectionEnd).trim());
       const head = box.value.slice(0, box.selectionStart).trim();
+      const next = newItem(head ? box.value.slice(box.selectionEnd).trim() : "");
       change(() => {
-        if (head) { item.text = head; section.items.splice(index + 1, 0, next); }
-        else section.items.splice(index, 0, newItem()); // caret at the start: open a line above
-      }, head ? { id: next.id, at: 0 } : { id: section.items[index].id, at: 0 });
+        if (head) item.text = head;
+        section.items.splice(head ? index + 1 : index, 0, next); // caret at the start: a line above
+      }, { id: next.id, at: 0 });
     } else if (e.key === "Backspace" && !box.value) {
       e.preventDefault();
       const prev = section.items[index - 1];
@@ -347,7 +458,7 @@
   }
 
   /** Several copied lines pasted into a task become several tasks. */
-  function pasteIntoTask(e, section, item, box) {
+  function pasteIntoTask(e, id, box) {
     const text = e.clipboardData && e.clipboardData.getData("text/plain");
     if (!text || !/\n/.test(text.trim())) return;
     e.preventDefault();
@@ -356,10 +467,95 @@
     const items = parsed.sections.flatMap((s) => s.items).map((i) => newItem(i.text, { important: i.important }));
     if (parsed.intro) items.unshift(newItem(parsed.intro));
     if (!items.length) return;
-    change(() => {
-      const index = section.items.indexOf(item);
-      section.items.splice(box.value.trim() ? index + 1 : index, box.value.trim() ? 0 : 1, ...items);
-    }, { id: items[items.length - 1].id });
+    const { section, index } = locate(id);
+    const filled = !!box.value.trim();
+    change(() => { section.items.splice(filled ? index + 1 : index, filled ? 0 : 1, ...items); }, { id: items[items.length - 1].id });
+  }
+
+  const onReceipt = $("receipt");
+  onReceipt.addEventListener("focusin", (e) => {
+    if (e.target.matches("textarea, input[type=text]")) document.body.classList.add("typing");
+  });
+  onReceipt.addEventListener("focusout", (e) => {
+    typing = null;
+    const id = e.target.dataset.item;
+    // After the tap that caused this has landed.
+    setTimeout(() => {
+      const now = document.activeElement;
+      if (!now || !now.matches("#receipt textarea, #receipt input[type=text]")) document.body.classList.remove("typing");
+      const at = id && locate(id);
+      if (at && !at.item.text.trim() && (!now || now.dataset.item !== id)) {
+        at.section.items.splice(at.index, 1); // a task left empty does not stay behind
+        render();
+      }
+      if (saveTimer || at) save();
+    }, 120);
+  });
+
+  // ---------- swipe: left deletes, right moves ----------
+  function makeSwipeable(el, face, under, box, id) {
+    const ARM = 84;
+    face.addEventListener("pointerdown", (down) => {
+      if (down.pointerType !== "touch" || !down.isPrimary) return;
+      if (down.clientX < 28 || document.activeElement === box || down.target.closest(".grip")) return; // the screen edge is the phone's own "back"
+      let dx = 0;
+      let on = false;
+      let target = null;
+      const show = () => {
+        const side = dx < 0 ? "delete" : "move";
+        if (el.dataset.swipe !== side) {
+          el.dataset.swipe = side;
+          target = side === "move" ? moveTarget(locate(id).section) : null;
+          if (side === "delete") under.replaceChildren(h("span", {}, t("del")), icon("trash"));
+          else under.replaceChildren(icon(target && isHold(target) ? "pause" : "undo"), h("span", { dir: "auto" }, target ? target.title || t("sectionHint") : ""));
+        }
+        if (side === "move" && !target) dx = 0;
+        el.classList.toggle("armed", Math.abs(dx) > ARM);
+        face.style.transform = "translateX(" + dx + "px)";
+      };
+      const move = (e) => {
+        if (e.pointerId !== down.pointerId) return;
+        dx = e.clientX - down.clientX;
+        const dy = Math.abs(e.clientY - down.clientY);
+        if (!on) {
+          if (dy > 10) { stop(); return; }
+          if (Math.abs(dx) < 12) return;
+          on = true;
+          try { face.setPointerCapture(down.pointerId); } catch (err) { /* already gone */ }
+        }
+        show();
+      };
+      const stop = () => {
+        face.removeEventListener("pointermove", move);
+        face.removeEventListener("pointerup", end);
+        face.removeEventListener("pointercancel", end);
+      };
+      const end = (e) => {
+        if (e.pointerId !== down.pointerId) return;
+        stop();
+        if (!on) return;
+        swallowClick();
+        const act = e.type === "pointerup" && Math.abs(dx) > ARM;
+        const reset = () => { face.style.transform = ""; delete el.dataset.swipe; el.classList.remove("armed"); };
+        if (act && dx < 0) { deleteTask(id); return; }
+        if (act) { reset(); moveTask(id, target); return; }
+        const from = face.style.transform;
+        face.style.transform = "";
+        if (calm.matches) reset();
+        else face.animate([{ transform: from }, { transform: "none" }], { duration: 110, easing: "ease-out" }).onfinish = reset;
+      };
+      face.addEventListener("pointermove", move);
+      face.addEventListener("pointerup", end);
+      face.addEventListener("pointercancel", end);
+    });
+  }
+  /** The click that ends a gesture must not press what is under the finger. */
+  function swallowClick() {
+    const eat = (c) => { c.stopPropagation(); c.preventDefault(); };
+    const stop = () => { removeEventListener("click", eat, true); removeEventListener("pointerdown", stop, true); };
+    addEventListener("click", eat, { capture: true, once: true });
+    addEventListener("pointerdown", stop, true); // a new tap is meant, however soon it comes
+    setTimeout(stop, 60);
   }
 
   // ---------- drag to reorder ----------
@@ -374,11 +570,10 @@
       try { grip.setPointerCapture(down.pointerId); } catch (e) { /* pointer already gone */ }
 
       const lift = () => {
-        if (document.activeElement) document.activeElement.blur();
         const box = row.getBoundingClientRect();
         const ghost = row.cloneNode(true);
         ghost.classList.add("lifted");
-        ghost.dir = $("receipt").dir;
+        ghost.dir = onReceipt.dir;
         ghost.querySelector("textarea").value = row.querySelector("textarea").value;
         Object.assign(ghost.style, { left: box.left + "px", top: box.top + "px", width: box.width + "px" });
         const slot = h("li.slot", {});
@@ -386,11 +581,10 @@
         document.body.append(ghost);
         row.after(slot);
         row.classList.add("dragging");
-        drag = { ghost, slot, offset: startY - box.top };
-        frame = requestAnimationFrame(scroll);
+        drag = { ghost, slot, moved: false };
+        frame = requestAnimationFrame(tick);
       };
       const place = () => {
-        drag.ghost.style.top = y - drag.offset + "px";
         const lists = [...document.querySelectorAll("#receipt .list")];
         const list = lists.find((l) => y < l.closest(".section").getBoundingClientRect().bottom) || lists[lists.length - 1];
         const before = [...list.children].find((r) => {
@@ -400,17 +594,22 @@
         });
         if (before ? drag.slot.nextElementSibling !== before : list.lastElementChild !== drag.slot) list.insertBefore(drag.slot, before || null);
       };
-      const scroll = () => {
+      const tick = () => { // once per frame, however many moves arrive
         const edge = 110;
         const speed = y < edge ? y - edge : y > innerHeight - edge - 60 ? y - (innerHeight - edge - 60) : 0;
-        if (speed) { scrollBy(0, speed / 8); place(); }
-        frame = requestAnimationFrame(scroll);
+        if (speed) scrollBy(0, speed / 8);
+        if (speed || drag.moved) {
+          drag.moved = false;
+          drag.ghost.style.transform = "translateY(" + (y - startY) + "px)";
+          place();
+        }
+        frame = requestAnimationFrame(tick);
       };
       const move = (e) => {
         if (e.pointerId !== down.pointerId) return;
         y = e.clientY;
         if (!drag && Math.abs(y - startY) > 6) lift();
-        if (drag) { e.preventDefault(); place(); }
+        if (drag) { e.preventDefault(); drag.moved = true; }
       };
       const end = (e) => {
         if (e.pointerId !== down.pointerId) return;
@@ -419,19 +618,18 @@
         grip.removeEventListener("pointercancel", end);
         if (!drag) return;
         cancelAnimationFrame(frame);
-        // The click that follows a drag must not open the task menu.
-        const swallow = (c) => { c.stopPropagation(); c.preventDefault(); };
-        addEventListener("click", swallow, { capture: true, once: true });
-        setTimeout(() => removeEventListener("click", swallow, true), 60);
-
+        swallowClick();
+        place();
         const target = drag.slot.parentElement.dataset.list;
         const index = [...drag.slot.parentElement.children].filter((r) => r !== row).indexOf(drag.slot);
         const from = locate(row.dataset.row);
         drag.ghost.remove();
-        if (e.type === "pointercancel" || (from.section.id === target && from.index === index)) { render(); return; }
+        drag.slot.remove();
+        row.classList.remove("dragging");
+        if (e.type === "pointercancel" || (from.section.id === target && from.index === index)) return;
         change(() => {
           from.section.items.splice(from.index, 1);
-          state.sections.find((s) => s.id === target).items.splice(index, 0, from.item);
+          getSection(target).items.splice(index, 0, from.item);
         });
       };
       grip.addEventListener("pointermove", move);
@@ -455,7 +653,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, action ? 6500 : 3200);
   }
-  function hideToast() { $("toast").hidden = true; }
+  function hideToast() { $("toast").hidden = true; burst = null; }
   const undoToast = (text) => toast(text, t("undo"), undo);
 
   // ---------- sheets ----------
@@ -492,23 +690,18 @@
     const at = locate(id);
     if (!at) return;
     const { section, index, item } = at;
-    const act = (edit, note) => { closeSheet(); change(edit); if (note) undoToast(note); };
-    const others = state.sections.filter((s) => s !== section).map((s) => ({ title: s.title || t("sectionHint"), get: () => s }));
-    if (!state.sections.some((s) => s.title.trim().toLowerCase() === HOLD.toLowerCase())) {
-      others.push({ title: HOLD, get: () => { const s = newSection(HOLD, "stars"); state.sections.push(s); return s; } });
-    }
+    const reorder = (to) => { closeSheet(); change(() => { section.items.splice(to, 0, section.items.splice(index, 1)[0]); }); };
+    const others = state.sections.filter((s) => s !== section);
+    if (!state.sections.some(isHold)) others.push(newSection(HOLD, "stars"));
     openSheet(t("task"),
       item.text && h("p.quote", { dir: "auto" }, item.text),
+      h("div.label", {}, t("moveTo")),
+      h("div.chips", {}, ...others.map((s) => h("button.chip", { onclick: () => { closeSheet(); moveTask(id, s); } }, s.title || t("sectionHint")))),
       h("label.row", {}, icon("flag"), h("span", {}, t("important"), h("small", {}, t("importantHint"))),
-        h("input.switch", { type: "checkbox", checked: item.important, onchange: () => change(() => { item.important = !item.important; }) })),
-      others.length > 0 && h("div.label", {}, t("moveTo")),
-      others.length > 0 && h("div.chips", {}, ...others.map((o) => h("button.chip", {
-        onclick: () => act(() => { section.items.splice(index, 1); o.get().items.push(item); }, t("moved", o.title)),
-      }, o.title))),
-      h("div.label", {}),
-      rowButton("up", t("up"), () => act(() => { section.items.splice(index - 1, 0, section.items.splice(index, 1)[0]); }), null, { disabled: index === 0 }),
-      rowButton("down", t("down"), () => act(() => { section.items.splice(index + 1, 0, section.items.splice(index, 1)[0]); }), null, { disabled: index === section.items.length - 1 }),
-      rowButton("trash", t("del"), () => act(() => { section.items.splice(index, 1); }, t("deleted")), null, { danger: true }));
+        h("input.switch", { type: "checkbox", checked: item.important, onchange: () => { closeSheet(); change(() => { item.important = !item.important; }); } })),
+      rowButton("up", t("up"), () => reorder(index - 1), null, { disabled: index === 0 }),
+      rowButton("down", t("down"), () => reorder(index + 1), null, { disabled: index === section.items.length - 1 }),
+      rowButton("trash", t("del"), () => { closeSheet(); deleteTask(id); }, null, { danger: true }));
   }
 
   function sectionSheet(id) {
@@ -536,17 +729,12 @@
       onclick: () => { change(() => applyRaw(box.value)); previewSheet(); },
     }, t("saveRaw")));
   }
-  /** Hand-edited text becomes the list again, keeping what the text cannot show. */
+  /** Hand-edited text becomes the list again; empty sections, which the text cannot show, stay. */
   function applyRaw(text) {
     const parsed = Message.parse(text);
-    const doneShown = state.includeDone;
-    const next = parsed.sections.filter((s) => !(doneShown && s.done)).map(fromParsed);
-    const doneTexts = new Set(parsed.sections.filter((s) => s.done).flatMap((s) => s.items.map((i) => i.text.trim())));
+    const next = parsed.sections.map(fromParsed);
     state.sections.forEach((old) => {
-      const same = next.find((s) => s.title.trim() === old.title.trim());
-      const done = old.items.filter((i) => i.done && (!doneShown || doneTexts.has(i.text.trim())));
-      if (same) same.items.push(...done);
-      else if (done.length || !old.items.length) next.push({ ...old, items: done });
+      if (!old.items.length && !next.some((s) => s.title.trim() === old.title.trim())) next.push(old);
     });
     if (parsed.date) { state.date = parsed.date; state.dateSetOn = today(); }
     state.intro = parsed.intro;
@@ -557,11 +745,12 @@
     const theme = store.get(THEME_KEY);
     const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
     openSheet(t("menu"),
+      rowButton("eye", t("preview"), previewSheet, t("previewHint")),
       rowButton("clock", t("history"), historySheet, t("historyHint")),
       !standalone && rowButton("phone", t("install"), installSheet, t("installHint")),
       rowButton("trash", t("clear"), () => {
         closeSheet();
-        change(() => { state = { ...blank(), includeDone: state.includeDone }; });
+        change(() => { state = blank(); });
         undoToast(t("cleared"));
       }, null, { danger: true, disabled: !hasTasks() }),
       h("div.label", {}, t("theme")),
@@ -583,8 +772,6 @@
     const list = readHistory().filter((m) => m.text !== text);
     list.unshift({ at: Date.now(), text });
     store.set(HISTORY_KEY, JSON.stringify(list.slice(0, 20)));
-    state.sentOn = today();
-    save();
   }
   function historySheet() {
     const list = readHistory();
@@ -601,23 +788,14 @@
 
   function importText(text, note) {
     const parsed = Message.parse(text);
-    const old = parsed.sections.filter((s) => s.done).flatMap((s) => s.items);
-    const sections = parsed.sections.filter((s) => !s.done).map(fromParsed);
-    if (!sections.length && !old.length) return false;
-    if (!sections.length) sections.push(newSection("To Do", "numbers"));
+    if (!parsed.sections.length) return;
     change(() => {
       // Yesterday's list becomes today's; a date that is still ahead is kept.
       const date = parsed.date && parsed.date > today() ? parsed.date : today();
-      state = { ...blank(), includeDone: state.includeDone, date, intro: parsed.intro, sections };
+      state = { ...blank(), date, intro: parsed.intro, sections: parsed.sections.map(fromParsed) };
     });
     scrollTo(0, 0);
-    if (old.length) {
-      toast(t("oldDone", old.length), t("bringBack"), () => change(() => {
-        state.sections[0].items.push(...old.map((i) => newItem(i.text, { important: i.important, done: true, doneOn: today() })));
-        state.includeDone = true;
-      }));
-    } else undoToast(note || t("loaded", sections.reduce((n, s) => n + s.items.length, 0)));
-    return true;
+    undoToast(note || t("loaded", allItems().length));
   }
 
   function pasteSheet(text) {
@@ -658,7 +836,7 @@
     }
   }
   function ready() {
-    if (canSend()) return true;
+    if (hasTasks()) return true;
     toast(t("nothing"));
     return false;
   }
@@ -666,10 +844,10 @@
   // A real link: iOS hands wa.me to the WhatsApp app, which then asks which chat.
   $("sendBtn").addEventListener("click", (e) => {
     if (!ready()) { e.preventDefault(); return; }
-    refresh();
+    save(); // also refreshes the link
     const text = message();
-    keepInHistory(text);
-    copyText(text).then((ok) => { if (ok) toast(t("sentCopy")); });
+    copyText(text); // spare copy, if the chat has to be opened by hand
+    setTimeout(() => keepInHistory(text));
   });
   $("copyBtn").addEventListener("click", async () => {
     if (!ready()) return;
@@ -698,33 +876,31 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = $("appTitle").textContent = t("title");
-    [["previewBtn", "preview"], ["copyBtn", "copy"], ["shareBtn", "share"], ["sendBtn", "send"], ["addSectionBtn", "addSection"]]
+    [["addBtn", "add"], ["copyBtn", "copy"], ["shareBtn", "share"], ["sendBtn", "send"], ["addSectionBtn", "addSection"]]
       .forEach(([id, key]) => { $(id).lastElementChild.textContent = t(key); });
     $("undoBtn").setAttribute("aria-label", t("undo"));
     $("menuBtn").setAttribute("aria-label", t("menu"));
+    $("hint").textContent = t("hint");
+    buildPage();
     render();
+    save();
   }
-  /** A new morning: bring the date forward and drop done tasks the team was already told about. */
+  /** A new morning: bring the date forward. */
   function newDay() {
     const now = today();
-    if (state.date >= now || state.dateSetOn === now) return;
-    const old = (i) => i.done && i.doneOn && i.doneOn < now && state.sentOn && state.sentOn >= i.doneOn;
-    const dropped = allItems().some(old);
-    change(() => {
-      state.date = now;
-      state.sections.forEach((s) => { s.items = s.items.filter((i) => !old(i)); });
-    });
-    if (hasTasks()) undoToast(dropped ? t("newDay") : t("newDayDate"));
+    if (state.date >= now || state.dateSetOn === now) { ui.date.paint(); return; }
+    change(() => { state.date = now; });
+    if (hasTasks()) undoToast(t("newDay"));
   }
 
   $("undoBtn").onclick = undo;
   $("menuBtn").onclick = menuSheet;
   $("pasteBtn").onclick = pasteFromClipboard;
-  $("previewBtn").onclick = previewSheet;
+  $("addBtn").onclick = () => addTask(state.sections[0].id);
   $("addSectionBtn").onclick = () => {
     const section = newSection(t("newSection"), "numbers");
     change(() => { state.sections.push(section); });
-    const input = document.querySelector('input[data-section="' + section.id + '"]');
+    const input = blocks.get(section.id).title;
     input.focus();
     input.select();
   };
@@ -736,13 +912,15 @@
     e.preventDefault();
     if (Message.parse(text).structured) importText(text); else pasteSheet(text);
   });
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) newDay(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) saveNow(); else newDay(); });
+  addEventListener("pagehide", saveNow);
+  wide.addEventListener("change", drawLive);
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   let width = innerWidth;
   addEventListener("resize", () => {
     if (innerWidth === width) return; // the keyboard only changes the height
     width = innerWidth;
-    document.querySelectorAll("#receipt textarea").forEach(grow);
+    fit([...document.querySelectorAll("#receipt textarea")]);
   });
 
   applyTheme();
@@ -756,5 +934,14 @@
     if (Message.parse(shared).structured) importText(shared); else pasteSheet(shared);
   }
 
-  if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js");
+  if ("serviceWorker" in navigator && isSecureContext) {
+    // A newer version arrived while opening: switch to it now, unless work has started.
+    let touched = false;
+    addEventListener("pointerdown", () => { touched = true; }, { once: true, capture: true });
+    addEventListener("keydown", () => { touched = true; }, { once: true, capture: true });
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => { if (!touched) { saveNow(); location.reload(); } }, { once: true });
+    }
+    navigator.serviceWorker.register("sw.js");
+  }
 })();

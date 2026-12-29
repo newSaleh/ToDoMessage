@@ -103,16 +103,9 @@ test("emoji sequences are not broken", () => {
   assert.deepEqual(texts(parse("*To Do:*\n1. 👨‍💻 dev")), ["👨‍💻 dev"]);
 });
 
-test("done tasks leave the list, or go under Done and read back", () => {
-  const p = parse(SAMPLE);
-  p.sections[0].items[2].done = true;
-  const without = build({ ...p });
-  assert.ok(!without.includes("707") && without.includes("3. Renaming"));
-  const withDone = build({ ...p, includeDone: true });
-  assert.ok(withDone.endsWith("*Done:*\n\n✅ Fixing the return problem with 707"));
-  const back = parse(withDone).sections[2];
-  assert.ok(back.done);
-  assert.deepEqual(back.items.map((i) => i.text), ["Fixing the return problem with 707"]);
+test("a Done section is read and written like any other", () => {
+  const msg = SAMPLE + "\n\n___________________________\n*Done:*\n\n✅ Fixing the return problem with 707";
+  assert.equal(round(msg), msg);
 });
 
 test("empty sections are left out, the dated one stays", () => {

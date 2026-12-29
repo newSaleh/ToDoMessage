@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- maximum-scale=1: iOS must not zoom in when a field is tapped -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>مهام الفريق</title>
 <meta name="description" content="الصق قائمة المهام من واتساب، عدّلها، وأرسلها للفريق.">
 <meta name="robots" content="noindex">
@@ -35,7 +36,6 @@
     <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8.5 4.5 4.5 8.5l4 4"/><path d="M4.5 8.5H14a5.5 5.5 0 0 1 0 11H9"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></g></symbol>
     <symbol id="i-grip" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></g></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
@@ -51,26 +51,28 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="2.5"/><path d="M12 8v5m-2.5-2.5h5"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11"/></symbol>
     <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4.5 19.5.9-4L16 4.9a1.8 1.8 0 0 1 2.6 0l.5.5a1.8 1.8 0 0 1 0 2.6L8.5 18.6l-4 .9Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   </defs>
 </svg>
 
 <header class="top">
   <h1 id="appTitle"></h1>
+  <button class="paste" id="pasteBtn" type="button"><svg><use href="#i-paste"/></svg><span></span></button>
   <button class="icon-btn" id="undoBtn" type="button"><svg><use href="#i-undo"/></svg></button>
   <button class="icon-btn" id="menuBtn" type="button"><svg><use href="#i-more"/></svg></button>
 </header>
 
 <main class="layout">
   <div class="work">
-    <button class="paste" id="pasteBtn" type="button"><svg><use href="#i-paste"/></svg><span></span></button>
     <div class="receipt" id="receipt"></div>
+    <p class="hint" id="hint"></p>
     <button class="add-section" id="addSectionBtn" type="button"><svg><use href="#i-plus"/></svg><span></span></button>
   </div>
 
   <aside class="side">
     <div class="chat live" id="live"></div>
     <div class="bar">
-      <button class="tool" id="previewBtn" type="button"><svg><use href="#i-eye"/></svg><span></span></button>
+      <button class="tool" id="addBtn" type="button"><svg><use href="#i-plus"/></svg><span></span></button>
       <button class="tool" id="copyBtn" type="button"><svg><use href="#i-copy"/></svg><span></span></button>
       <button class="tool" id="shareBtn" type="button"><svg><use href="#i-share"/></svg><span></span></button>
       <a class="send" id="sendBtn" href="https://wa.me/" rel="noopener"><svg><use href="#i-send"/></svg><span></span></a>

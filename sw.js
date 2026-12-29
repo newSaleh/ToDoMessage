@@ -1,5 +1,8 @@
-// Newest version when online, last good copy when offline or on a very slow connection.
-const CACHE = "todo-message";
+// The page opens from this phone, with no waiting for the network. A new VERSION is
+// fetched in the background as one complete set, then takes over.
+// After changing any file: node tests/stamp.js
+const VERSION = "1011c24c7c";
+const CACHE = "todo-message-" + VERSION;
 const FILES = [
   "./", "styles.css", "message.js", "app.js", "manifest.webmanifest",
   "fonts/readex-pro-arabic-wght-normal.woff2", "fonts/readex-pro-latin-wght-normal.woff2",
@@ -7,24 +10,30 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // The query gets past any copy of the previous version held along the way.
+    await Promise.all(FILES.map(async (file) => {
+      const res = await fetch(file + "?v=" + VERSION, { cache: "reload" });
+      if (!res.ok) throw new Error(file + ": " + res.status);
+      await cache.put(file, res);
+    }));
+    await self.skipWaiting();
+  })());
 });
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+
+self.addEventListener("activate", (e) => {
+  e.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith("todo-message") && key !== CACHE) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
 
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  // Shared text travels in the query: it must not become a cache entry.
-  const key = e.request.mode === "navigate" ? new URL("./", self.registration.scope).href : url.origin + url.pathname;
-
-  const network = fetch(e.request.mode === "navigate" ? key : e.request, { cache: "no-cache" }).then(async (res) => {
-    if (res.ok) await (await caches.open(CACHE)).put(key, res.clone());
-    return res;
-  });
-  e.waitUntil(network.catch(() => {}));
-  const slow = new Promise((resolve) => setTimeout(resolve, 2500));
-  e.respondWith(
-    Promise.race([network, slow]).catch(() => null)
-      .then(async (res) => res || (await caches.match(key)) || network)
-  );
+  const key = e.request.mode === "navigate" ? self.registration.scope : url.origin + url.pathname;
+  e.respondWith(caches.open(CACHE).then((c) => c.match(key)).then((hit) => hit || fetch(e.request)));
 });

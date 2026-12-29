@@ -11,12 +11,10 @@
 
   const MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
   const SEPARATOR = "_".repeat(27);
-  const DONE_TITLE = "Done";
 
   const DATE_NAMED = /(\d{1,2})\s*[\/\-. ]\s*([A-Za-z]{3,9})\.?\s*[\/\-. ,]\s*(\d{4})/;
   const DATE_NUMERIC = /(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})/;
   const KNOWN_TITLE = /^(to[ -]?do|(currently )?doing|in progress|(on )?hold|pending|urgent|done|completed|finished|المهام|مهام( اليوم)?|قيد التنفيذ|معلقة?|المعلقة?|تم|منجزة?|المنجزة|مكتملة?)$/i;
-  const DONE_SECTION = /^(done|completed|finished|تم|منجزة?|المنجزة|مكتملة?)$/i;
   // The stars or the colon are required: "Very important customers…" is ordinary text.
   const IMPORTANT = /^(?:\*\s*VERY IMPORTANT\s*:?\s*\*\s*:?|VERY IMPORTANT\s*:)\s*/i;
 
@@ -184,16 +182,12 @@
       sections: sections.map((s) => {
         const style = Object.keys(s.votes).sort((a, b) => s.votes[b] - s.votes[a])[0] ||
           (s.items.length ? "none" : "numbers");
-        const done = DONE_SECTION.test(s.title);
         return {
           title: s.title,
           style,
           colon: s.colon,
           gap: s.items.length > 1 ? s.gaps * 2 >= s.items.length - 1 : style === "letters",
-          done,
-          items: s.items
-            .map((i) => (done ? { text: i.text.replace(/^✅\s*/, ""), important: i.important } : i))
-            .filter((i) => i.text),
+          items: s.items.filter((i) => i.text),
         };
       }),
     };
@@ -213,7 +207,7 @@
   }
 
   function build(state) {
-    const open = (s) => s.items.filter((i) => !i.done && i.text.trim());
+    const open = (s) => s.items.filter((i) => i.text.trim());
     const blocks = [];
     const dated = state.sections.findIndex((s) => s.title.trim());
 
@@ -234,13 +228,6 @@
       while (lines[lines.length - 1] === "") lines.pop();
       blocks.push(lines.join("\n"));
     });
-
-    if (state.includeDone) {
-      const done = state.sections.flatMap((s) => s.items.filter((i) => i.done && i.text.trim()));
-      if (done.length) {
-        blocks.push("*" + DONE_TITLE + ":*\n\n" + done.map((i) => "✅ " + i.text.trim()).join("\n"));
-      }
-    }
 
     const body = blocks.join("\n\n" + SEPARATOR + "\n");
     const intro = (state.intro || "").trim();
