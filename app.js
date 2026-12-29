@@ -35,7 +35,7 @@
       editRaw: "عدّل النص يدويًا", saveRaw: "احفظ النص",
       pasteHere: "اضغط مطولًا داخل المربع واختر «لصق».", pasteOdd: "النص المنسوخ لا يشبه قائمة مهام. راجعه، ثم حوّله إلى قائمة إن أردت.", pasteUse: "حوّله إلى قائمة",
       loaded: (n) => "جاهزة: " + (n === 1 ? "مهمة واحدة" : n === 2 ? "مهمتان" : n >= 3 && n <= 10 ? n + " مهام" : n + " مهمة"), 
-      deleted: (n) => (n === 1 ? "حُذفت المهمة" : n === 2 ? "حُذفت مهمتان" : n <= 10 ? "حُذفت " + n + " مهام" : "حُذفت " + n + " مهمة"), sectionDeleted: "حُذف القسم", cleared: "القائمة فارغة الآن", moved: (s) => "نُقلت إلى " + s, restored: "رجعت الرسالة السابقة",
+      deleted: "حُذفت المهمة", askTask: "حذف هذه المهمة؟", askSection: (n) => (n ? "حذف القسم وكل مهامه؟" : "حذف هذا القسم؟"), askClear: "حذف القائمة كلها؟", yesDelete: "احذف", cancel: "إلغاء", sectionDeleted: "حُذف القسم", cleared: "القائمة فارغة الآن", moved: (s) => "نُقلت إلى " + s, restored: "رجعت الرسالة السابقة",
       copied: "نُسخت الرسالة", copyFailed: "تعذّر النسخ. افتح المعاينة وانسخ النص منها.",
       nothing: "أضف مهمة واحدة على الأقل أولًا", newDay: "صار تاريخ القائمة اليوم",
     },
@@ -58,7 +58,7 @@
       editRaw: "Edit the text by hand", saveRaw: "Save text",
       pasteHere: "Press and hold inside the box and choose Paste.", pasteOdd: "The copied text does not look like a task list. Check it, then turn it into a list if you want.", pasteUse: "Turn into a list",
       loaded: (n) => "Ready: " + n + (n === 1 ? " task" : " tasks"), 
-      deleted: (n) => (n === 1 ? "Task deleted" : n + " tasks deleted"), sectionDeleted: "Section deleted", cleared: "The list is empty now", moved: (s) => "Moved to " + s, restored: "Previous message restored",
+      deleted: "Task deleted", askTask: "Delete this task?", askSection: (n) => (n ? "Delete this section and all its tasks?" : "Delete this section?"), askClear: "Delete the whole list?", yesDelete: "Delete", cancel: "Cancel", sectionDeleted: "Section deleted", cleared: "The list is empty now", moved: (s) => "Moved to " + s, restored: "Previous message restored",
       copied: "Message copied", copyFailed: "Could not copy. Open the preview and copy the text there.",
       nothing: "Add at least one task first", newDay: "The list date is now today",
     },
@@ -129,7 +129,6 @@
   const undoStack = [];
   let saveTimer = 0;
   let typing = null; // the field whose typing is already covered by one undo step
-  let burst = null; // tasks deleted one after another are undone together
 
   function save() {
     clearTimeout(saveTimer);
@@ -154,7 +153,6 @@
   /** Every structural edit goes through here: undoable, drawn, saved. */
   function change(edit, focus) {
     typing = null;
-    burst = null;
     remember();
     edit();
     render(focus);
@@ -368,7 +366,7 @@
     const tag = h("span.tag", {}, "VERY IMPORTANT");
     const grip = h("button.grip", { "aria-label": t("taskOptions"), onclick: () => taskSheet(id) }, icon("grip"));
     const face = h("div.face", {},
-      h("button.mark", { "aria-label": t("del"), onclick: () => deleteTask(id) }, label),
+      h("button.mark", { "aria-label": t("del"), onclick: () => askDeleteTask(id) }, label),
       h("div.body", { onclick: (e) => { if (e.target !== box) box.focus(); } }, tag, box),
       grip);
     const under = h("div.under", { "aria-hidden": "true" });
@@ -410,17 +408,14 @@
     for (let n = el.closest(".list").nextElementSibling; n; n = n.nextElementSibling) below.push(n);
     for (let n = el.closest(".section").nextElementSibling; n; n = n.nextElementSibling) below.push(n);
 
-    const run = burst || { snapshot: JSON.stringify(state), depth: undoStack.length, count: 0 };
     change(() => { section.items.splice(index, 1); });
-    run.count++;
     if (!calm.matches) below.forEach((n) => n.animate([{ transform: "translateY(" + height + "px)" }, { transform: "none" }], { duration: 130, easing: "ease-out" }));
-    toast(t("deleted", run.count), t("undo"), () => {
-      state = JSON.parse(run.snapshot);
-      undoStack.length = Math.min(run.depth, undoStack.length);
-      render();
-      save();
-    });
-    burst = run;
+    undoToast(t("deleted"));
+  }
+  function askDeleteTask(id) {
+    const { item } = locate(id);
+    if (!item.text.trim()) { closeSheet(); deleteTask(id); return; } // nothing to lose
+    confirmDelete(t("askTask"), item.text, () => deleteTask(id));
   }
 
   /** To "On Hold", or back from it to the first list. */
@@ -537,8 +532,11 @@
         swallowClick();
         const act = e.type === "pointerup" && Math.abs(dx) > ARM;
         const reset = () => { face.style.transform = ""; delete el.dataset.swipe; el.classList.remove("armed"); };
-        if (act && dx < 0) { deleteTask(id); return; }
-        if (act) { reset(); moveTask(id, target); return; }
+        if (act) {
+          reset();
+          if (dx < 0) askDeleteTask(id); else moveTask(id, target);
+          return;
+        }
         const from = face.style.transform;
         face.style.transform = "";
         if (calm.matches) reset();
@@ -653,7 +651,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(hideToast, action ? 6500 : 3200);
   }
-  function hideToast() { $("toast").hidden = true; burst = null; }
+  function hideToast() { $("toast").hidden = true; }
   const undoToast = (text) => toast(text, t("undo"), undo);
 
   // ---------- sheets ----------
@@ -681,6 +679,13 @@
     if (e.clientY < b.top || e.clientY > b.bottom || e.clientX < b.left || e.clientX > b.right) closeSheet();
   });
 
+  function confirmDelete(question, text, run) {
+    openSheet(question,
+      text && h("p.quote", { dir: "auto" }, text),
+      h("button.wide.delete", { onclick: () => { closeSheet(); run(); } }, t("yesDelete")),
+      h("button.wide.plain", { onclick: closeSheet }, t("cancel")));
+  }
+
   const rowButton = (name, text, onclick, small, extra) =>
     h("button.row" + ((extra && extra.danger) ? ".danger" : ""), { onclick, disabled: !!(extra && extra.disabled) }, icon(name), h("span", {}, text, small && h("small", {}, small)));
   const choice = (options, current, pick) =>
@@ -701,13 +706,13 @@
         h("input.switch", { type: "checkbox", checked: item.important, onchange: () => { closeSheet(); change(() => { item.important = !item.important; }); } })),
       rowButton("up", t("up"), () => reorder(index - 1), null, { disabled: index === 0 }),
       rowButton("down", t("down"), () => reorder(index + 1), null, { disabled: index === section.items.length - 1 }),
-      rowButton("trash", t("del"), () => { closeSheet(); deleteTask(id); }, null, { danger: true }));
+      rowButton("trash", t("del"), () => askDeleteTask(id), null, { danger: true }));
   }
 
   function sectionSheet(id) {
     const index = state.sections.findIndex((s) => s.id === id);
     const section = state.sections[index];
-    const act = (edit, note) => { closeSheet(); change(edit); if (note) undoToast(note); };
+    const act = (edit) => { closeSheet(); change(edit); };
     const swap = (to) => act(() => { state.sections.splice(to, 0, state.sections.splice(index, 1)[0]); });
     openSheet(section.title || t("section"),
       h("div.label", {}, t("numbering")),
@@ -716,7 +721,10 @@
       h("div.label", {}),
       rowButton("up", t("up"), () => swap(index - 1), null, { disabled: index === 0 }),
       rowButton("down", t("down"), () => swap(index + 1), null, { disabled: index === state.sections.length - 1 }),
-      rowButton("trash", t("delSection"), () => act(() => { state.sections.splice(index, 1); }, t("sectionDeleted")), null, { danger: true, disabled: state.sections.length === 1 }));
+      rowButton("trash", t("delSection"), () => confirmDelete(t("askSection", section.items.length), section.title, () => {
+        change(() => { state.sections.splice(index, 1); });
+        undoToast(t("sectionDeleted"));
+      }), null, { danger: true, disabled: state.sections.length === 1 }));
   }
 
   function previewSheet() {
@@ -748,11 +756,10 @@
       rowButton("eye", t("preview"), previewSheet, t("previewHint")),
       rowButton("clock", t("history"), historySheet, t("historyHint")),
       !standalone && rowButton("phone", t("install"), installSheet, t("installHint")),
-      rowButton("trash", t("clear"), () => {
-        closeSheet();
+      rowButton("trash", t("clear"), () => confirmDelete(t("askClear"), "", () => {
         change(() => { state = blank(); });
         undoToast(t("cleared"));
-      }, null, { danger: true, disabled: !hasTasks() }),
+      }), null, { danger: true, disabled: !hasTasks() }),
       h("div.label", {}, t("theme")),
       choice([["auto", t("auto")], ["light", t("light")], ["dark", t("dark")]], theme === "light" || theme === "dark" ? theme : "auto",
         (v) => { store.set(THEME_KEY, v); applyTheme(); menuSheet(); }),

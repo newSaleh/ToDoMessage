@@ -1,7 +1,7 @@
 // The page opens from this phone, with no waiting for the network. A new VERSION is
 // fetched in the background as one complete set, then takes over.
 // After changing any file: node tests/stamp.js
-const VERSION = "1011c24c7c";
+const VERSION = "3a67ec3d8d";
 const CACHE = "todo-message-" + VERSION;
 const FILES = [
   "./", "styles.css", "message.js", "app.js", "manifest.webmanifest",

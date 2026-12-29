@@ -219,6 +219,8 @@ svg { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; s
 .row:disabled { opacity: .35; }
 .field { display: block; width: 100%; min-height: 40dvh; padding: 12px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--counter); font: 400 1rem/1.45 var(--msg); resize: vertical; }
 .wide { width: 100%; min-height: 52px; margin-top: 14px; border-radius: 14px; background: var(--petrol); color: var(--on-petrol); font-weight: 600; }
+.wide.delete { background: var(--alert); color: var(--paper); }
+.wide.delete + .wide { margin-top: 10px; }
 .wide.plain { background: var(--tint); color: var(--petrol); }
 .steps { margin: 0; padding-inline-start: 1.3em; }
 .steps li { padding: 5px 0; }
